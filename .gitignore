@@ -1,0 +1,9 @@
+
+CLAUDE.local.md
+.claude/settings.local.json
+*.log
+*.tmp
+.DS_Store
+bin/
+obj/
+node_modules/
