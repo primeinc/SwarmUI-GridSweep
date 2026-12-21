@@ -1,21 +1,29 @@
-.grid-gen-axis-wrapper {
-    width: 100%;
-    margin-bottom: 0.5rem;
-}
-.grid-gen-run-button {
-    background-color: var(--button-background);
-    color: var(--button-text);
-    border: 1px solid var(--button-border);
-    font-size: 200%;
+.state_gridgen_warn {
+    color: red;
     font-weight: bold;
-    padding: 1rem;
-    border-radius: 1rem;
 }
-.grid-gen-run-button:hover {
-    background-color: var(--button-background-hover);
-    color: var(--button-foreground-hover);
+.state-grid-gen-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
 }
-.grid-gen-axis-area {
+.state-grid-gen-checkboxes .auto-input-flex {
+    width: fit-content;
+    margin-right: 1rem;
+}
+/* Grid output plumbing is secondary: collapsed by default, sits below the sweep builder. */
+.state-grid-gen-advanced {
+    margin-top: 0.5rem;
+}
+.state-grid-gen-advanced > summary {
+    cursor: pointer;
+    opacity: 0.85;
+    margin-bottom: 0.35rem;
+}
+.state-grid-gen-checkboxes {
+    margin-top: 0.35rem;
+}
+/* ===== State-Aware Sweep builder ===== */
+.state-grid-sweep-area {
     border-radius: 1rem;
     margin-top: 0.5rem;
     width: 99%;
@@ -23,50 +31,158 @@
     padding: 0.5rem;
     border: 1px solid var(--light-border);
 }
-.grid-gen-axis-input {
-    width: calc(max(60%, 25rem));
-    vertical-align: top;
-    display: inline-block;
+.state-grid-sweep-title {
+    margin: 0.25rem 0;
+}
+.state-grid-sweep-dims {
+    margin-bottom: 0.5rem;
+}
+.state-sweep-dim-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    margin-bottom: 0.35rem;
     border: 1px solid var(--light-border);
-    background-color: var(--background-soft);
-    white-space: pre-wrap;
-}
-.grid-gen-axis-input-value {
-    display: inline-block;
-    border: 1px solid gray;
-    background-color: rgba(127, 127, 127, 0.25);
     border-radius: 0.5rem;
-    margin-left: 0.25rem;
-    margin-right: 0.25rem;
+    background-color: var(--background-soft);
 }
-.grid-gen-axis-input-value-invalid {
-    background-color: rgba(255, 0, 0, 0.25);
+.state-sweep-dim-row label {
+    margin: 0 0.15rem 0 0.5rem;
+    font-size: 90%;
+    opacity: 0.85;
 }
-.grid-gen-axis-input-value-skipped {
-    opacity: 0.5;
+.state-sweep-num {
+    width: 6rem;
 }
-.grid-gen-axis-input-separator {
+.state-sweep-values {
+    width: calc(max(40%, 18rem));
+}
+.state-sweep-remove {
+    margin-left: auto;
     font-weight: bold;
-    color: #ffff55;
+    border-radius: 0.3rem;
 }
-.grid-gen-selector {
+.state-grid-sweep-output {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--light-border);
+    border-radius: 0.5rem;
+    background-color: var(--background-soft);
+}
+.state-sweep-jobcount {
+    font-size: 110%;
+    margin-bottom: 0.35rem;
+}
+.state-sweep-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.state-sweep-preview-table th, .state-sweep-preview-table td {
+    border: 1px solid var(--light-border);
+    padding: 0.25rem 0.5rem;
+    text-align: left;
     vertical-align: top;
-    margin-right: 0.5rem;
 }
-.grid-gen-axis-fill-button {
-    margin-left: 0.5rem;
-    border-radius: 0.2rem;
+.state-sweep-note {
+    font-size: 85%;
+    opacity: 0.8;
+    margin-top: 0.2rem;
+}
+.state-sweep-ok {
+    color: #3fb950;
     font-weight: bold;
+    margin-top: 0.35rem;
 }
-.gridgen_warn {
+.state-sweep-errors {
+    margin: 0.35rem 0 0 1rem;
     color: red;
-    font-weight: bold;
 }
-.grid-gen-checkboxes {
+/* ===== Live baseline summary (read-only; the baseline is the live UI state, never re-listed) ===== */
+.state-grid-sweep-summary {
+    margin-bottom: 0.6rem;
+    padding: 0.5rem;
+    border: 1px solid var(--light-border);
+    border-radius: 0.5rem;
+    background-color: var(--background-soft);
+}
+.state-sweep-sum-title {
+    color: #3fb950;
+    font-weight: bold;
+    margin-bottom: 0.35rem;
+}
+.state-sweep-sum-refresh {
+    font-weight: normal;
+    margin-left: 0.5rem;
+    border-radius: 0.3rem;
+}
+.state-sweep-sum-items {
     display: flex;
     flex-wrap: wrap;
+    gap: 0.4rem 1rem;
 }
-.grid-gen-checkboxes .auto-input-flex {
-    width: fit-content;
-    margin-right: 1rem;
+.state-sweep-sum-item {
+    white-space: nowrap;
+    opacity: 0.9;
+}
+/* ===== Image-rotation dimension: drop zone + thumbnail strip (drag / paste / click) ===== */
+.state-sweep-image-drop {
+    flex: 1 1 16rem;
+    min-height: 2.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.4rem 0.6rem;
+    border: 2px dashed var(--light-border);
+    border-radius: 0.5rem;
+    background-color: var(--background-soft);
+    cursor: pointer;
+    opacity: 0.85;
+    font-size: 90%;
+}
+.state-sweep-image-drop:hover, .state-sweep-image-drop:focus {
+    opacity: 1;
+    border-color: var(--emphasis, #3fb950);
+    outline: none;
+}
+.state-sweep-image-dragover {
+    opacity: 1;
+    border-color: #3fb950;
+    background-color: rgba(63, 185, 80, 0.12);
+}
+.state-sweep-image-file {
+    display: none;
+}
+.state-sweep-image-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+    width: 100%;
+}
+.state-sweep-image-none {
+    opacity: 0.6;
+    font-style: italic;
+}
+.state-sweep-image-thumb {
+    position: relative;
+    display: inline-block;
+}
+.state-sweep-image-img {
+    height: 4rem;
+    width: auto;
+    border: 1px solid var(--light-border);
+    border-radius: 0.3rem;
+    display: block;
+}
+.state-sweep-image-remove {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.4rem;
+    padding: 0 0.35rem;
+    border-radius: 50%;
+    font-weight: bold;
+    line-height: 1.2;
 }

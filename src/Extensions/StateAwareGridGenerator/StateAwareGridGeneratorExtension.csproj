@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <!-- Standard SwarmUI extension csproj (matches the documented "Making Extensions" structure and reference
+         extensions). Builds when this folder sits in a SwarmUI tree at src/Extensions/<name>/, where
+         ../../SwarmUI.extension.props resolves to <SwarmUI>/src/SwarmUI.extension.props. This repo's source of
+         truth is src/Extensions/StateAwareGridGenerator; tools/deploy.sh places it into the vendored SwarmUI at
+         vendor/SwarmUI/src/Extensions/ where SwarmUI builds+loads it at startup. -->
+    <PropertyGroup>
+        <AssemblyName>StateAwareGridGeneratorExtension</AssemblyName>
+    </PropertyGroup>
+    <Import Project="../../SwarmUI.extension.props" />
+</Project>

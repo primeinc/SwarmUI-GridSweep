@@ -6,7 +6,7 @@ using SwarmUI.Text2Image;
 using SwarmUI.Utils;
 using System.IO;
 
-namespace SwarmUI.Builtin_GridGeneratorExtension;
+namespace Swarm.StateAwareGridGenerator;
 
 public partial class GridGenCore
 {
@@ -30,7 +30,7 @@ public partial class GridGenCore
     public static Action<GridRunner> PostPreprocessCallback;
     #endregion
 
-    public static GridGeneratorExtension Extension;
+    public static StateAwareGridGeneratorExtension Extension;
 
     public static string EscapeHtml(string text)
     {
